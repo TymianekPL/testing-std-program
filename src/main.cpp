@@ -111,7 +111,7 @@ namespace program
 
      private:
           explicit ProgramName(std::string_view value)
-              : bytes(std::make_unique<char[]>(value.size() + 1)), length(value.size())
+              : bytes(std::make_unique_for_overwrite<char[]>(value.size() + 1)), length(value.size())
           {
                std::ranges::copy(value, bytes.get());
           }
