@@ -1,0 +1,47 @@
+{
+     "version": 4,
+     "configurePresets": [
+          {
+               "name": "base",
+               "generator": "Ninja Multi-Config",
+               "binaryDir": "${sourceDir}/build/${presetName}",
+               "hidden": true
+          },
+          {
+               "name": "clang",
+               "inherits": "base",
+               "cacheVariables": {
+                    "CMAKE_CXX_COMPILER": "clang++"
+               }
+          },
+          {
+               "name": "gcc",
+               "inherits": "base",
+               "cacheVariables": {
+                    "CMAKE_CXX_COMPILER": "g++"
+               }
+          }
+     ],
+     "buildPresets": [
+          {
+               "name": "clang-debug",
+               "configurePreset": "clang",
+               "configuration": "Debug"
+          },
+          {
+               "name": "clang-release",
+               "configurePreset": "clang",
+               "configuration": "Release"
+          },
+          {
+               "name": "gcc-debug",
+               "configurePreset": "gcc",
+               "configuration": "Debug"
+          },
+          {
+               "name": "gcc-release",
+               "configurePreset": "gcc",
+               "configuration": "Release"
+          }
+     ]
+}
